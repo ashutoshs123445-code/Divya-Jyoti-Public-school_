@@ -1,0 +1,1183 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>Divya Jyoti Public School | Elite Portal</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        /* ============================================================
+           TOKENS & ROYAL GAMING THEME
+           ============================================================ */
+        :root {
+            --bg:       #02050f; /* Deep Gaming Black/Blue */
+            --gold:     #FFD700;
+            --gold-dark:#B8860B;
+            --glow:     rgba(255, 215, 0, 0.35);
+            --cyan:     #00f3ff;
+            --cyan-glow:rgba(0, 243, 255, 0.35);
+            --txt:      #ffffff;
+            --muted:    #94a3b8;
+            --glass:    rgba(10, 15, 30, 0.75);
+            --border:   rgba(255, 215, 0, 0.15);
+            --ease:     cubic-bezier(0.25, 1, 0.5, 1);
+        }
+
+        /* ============================================================
+           RESET & CORE SETUP
+           ============================================================ */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
+            font-family: 'Inter', 'Segoe UI', sans-serif;
+        }
+
+        body {
+            background: var(--bg);
+            color: var(--txt);
+            overflow-x: hidden;
+            cursor: none; /* Custom cursor for desktop */
+        }
+
+        ::-webkit-scrollbar {
+            width: 8px;
+        }
+
+        ::-webkit-scrollbar-track {
+            background: var(--bg);
+        }
+
+        ::-webkit-scrollbar-thumb {
+            background: linear-gradient(to bottom, var(--cyan), var(--gold));
+            border-radius: 10px;
+        }
+
+        /* ============================================================
+           CUSTOM CURSOR
+           ============================================================ */
+        #cur {
+            position: fixed;
+            width: 10px;
+            height: 10px;
+            background: var(--gold);
+            border-radius: 50%;
+            pointer-events: none;
+            z-index: 99999;
+            transform: translate(-50%, -50%);
+            box-shadow: 0 0 18px var(--gold), 0 0 40px var(--glow);
+            transition: width 0.25s, height 0.25s, background 0.25s;
+        }
+
+        #cur.big {
+            width: 36px;
+            height: 36px;
+            background: transparent;
+            border: 1.5px solid var(--cyan);
+            box-shadow: 0 0 18px var(--cyan), 0 0 40px var(--cyan-glow);
+        }
+
+        #cur-r {
+            position: fixed;
+            width: 38px;
+            height: 38px;
+            border: 1px solid rgba(255, 215, 0, 0.3);
+            border-radius: 50%;
+            pointer-events: none;
+            z-index: 99998;
+            transform: translate(-50%, -50%);
+        }
+
+        /* DISABLE CUSTOM CURSOR ON MOBILE */
+        @media (max-width: 768px) {
+            #cur, #cur-r { display: none !important; }
+            body { cursor: auto !important; }
+            a, button, select, input, .campus-card, .gal-item { cursor: pointer !important; }
+        }
+
+        /* ============================================================
+           GAMING VVVVIP BACKGROUND (AURORA BLOBS + LASER GRID)
+           ============================================================ */
+        .vfx-background {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100vw;
+            height: 100vh;
+            z-index: -10;
+            background: var(--bg);
+            overflow: hidden;
+            pointer-events: none;
+        }
+
+        /* Ambient Glowing Orbs */
+        .blob {
+            position: absolute;
+            border-radius: 50%;
+            filter: blur(120px);
+            opacity: 0.4;
+            animation: floatBlob 15s ease-in-out infinite alternate;
+        }
+
+        .blob-1 {
+            top: -10%; left: -10%;
+            width: 50vw; height: 50vw;
+            background: rgba(0, 243, 255, 0.15); /* Cyan Glow */
+        }
+
+        .blob-2 {
+            bottom: -20%; right: -10%;
+            width: 60vw; height: 60vw;
+            background: rgba(255, 215, 0, 0.12); /* Gold Glow */
+            animation-delay: -5s;
+        }
+
+        @keyframes floatBlob {
+            0% { transform: translate(0, 0) scale(1); }
+            50% { transform: translate(10%, 10%) scale(1.1); }
+            100% { transform: translate(-5%, -5%) scale(0.9); }
+        }
+
+        /* Canvas Particles */
+        #cvs {
+            position: absolute;
+            top: 0; left: 0;
+            width: 100%; height: 100%;
+            opacity: 0.8;
+            z-index: 1;
+        }
+
+        /* SVG Cyberpunk Grid & Lasers */
+        .svg-grid {
+            position: absolute;
+            top: 0; left: 0;
+            width: 100%; height: 100%;
+            z-index: 2;
+            opacity: 0.6;
+        }
+
+        /* ============================================================
+           NAVBAR (CLEANED - NO HAMBURGER, NO SIDEBAR)
+           ============================================================ */
+        nav {
+            position: fixed;
+            top: 0;
+            width: 100%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 20px 50px;
+            z-index: 1000;
+            transition: all 0.5s ease;
+            border-bottom: 1px solid transparent;
+        }
+
+        nav.sc {
+            background: rgba(2, 5, 15, 0.95);
+            backdrop-filter: blur(30px);
+            -webkit-backdrop-filter: blur(30px);
+            border-bottom-color: var(--border);
+            padding: 15px 50px;
+            box-shadow: 0 10px 40px rgba(0, 0, 0, 0.8);
+        }
+
+        .logo {
+            font-size: 1.45rem;
+            font-weight: 900;
+            letter-spacing: 2px;
+            position: relative;
+            text-shadow: 0 0 10px var(--glow);
+        }
+
+        .logo-sub {
+            display: block;
+            font-size: 0.52rem;
+            letter-spacing: 5px;
+            color: var(--gold);
+            text-transform: uppercase;
+            margin-top: 3px;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 25px;
+            align-items: center;
+        }
+
+        .nav-links a {
+            color: #fff;
+            text-decoration: none;
+            font-size: 0.75rem;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            transition: all 0.3s;
+            position: relative;
+            padding: 4px 0;
+        }
+
+        .nav-links a::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 0;
+            height: 2px;
+            background: var(--cyan);
+            box-shadow: 0 0 10px var(--cyan-glow);
+            transition: width 0.35s;
+        }
+
+        .nav-links a:hover {
+            color: var(--cyan);
+        }
+
+        .nav-links a:hover::after {
+            width: 100%;
+        }
+
+        .admin-nav-btn {
+            padding: 8px 16px;
+            border: 1px solid rgba(255, 215, 0, 0.4);
+            border-radius: 4px;
+            color: var(--gold) !important;
+            font-size: 0.65rem !important;
+            font-weight: 700 !important;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            transition: all 0.35s;
+            display: flex;
+            align-items: center;
+            gap: 5px;
+            background: rgba(255, 215, 0, 0.05);
+        }
+
+        .admin-nav-btn:hover {
+            background: var(--gold);
+            color: #000 !important;
+            box-shadow: 0 0 20px var(--glow);
+        }
+
+        @media (max-width: 900px) {
+            nav { padding: 14px 20px; }
+            nav.sc { padding: 12px 20px; }
+            .nav-links a.hide-mob { display: none; }
+        }
+
+        /* ============================================================
+           HERO SECTION
+           ============================================================ */
+        .hero {
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            padding: 100px 20px 40px;
+            position: relative;
+            z-index: 10;
+        }
+
+        .hero-eye {
+            display: flex;
+            align-items: center;
+            gap: 14px;
+            font-size: 0.7rem;
+            letter-spacing: 4px;
+            color: var(--gold);
+            text-transform: uppercase;
+            margin-bottom: 20px;
+            animation: fUp 1s ease 0.4s both;
+        }
+
+        .hero h1 {
+            font-size: clamp(2.5rem, 6vw, 6rem);
+            font-weight: 900;
+            line-height: 1.1;
+            letter-spacing: -1px;
+            margin-bottom: 20px;
+            text-shadow: 0 10px 30px rgba(0, 0, 0, 0.9);
+        }
+
+        .hero h1 span.gold-text {
+            color: var(--gold);
+            text-shadow: 0 0 30px var(--glow);
+        }
+
+        .line {
+            display: block;
+            overflow: hidden;
+        }
+
+        .line span {
+            display: block;
+            animation: lRev 1.1s var(--ease) both;
+        }
+
+        .line:nth-child(1) span { animation-delay: 0.7s; }
+        .line:nth-child(2) span { animation-delay: 0.95s; }
+
+        .hero-p {
+            color: var(--muted);
+            font-size: clamp(0.9rem, 2vw, 1.1rem);
+            max-width: 700px;
+            line-height: 1.8;
+            animation: fUp 1s ease 1.5s both;
+        }
+
+        .hero-stats {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 40px;
+            margin-top: 50px;
+            background: rgba(2, 5, 15, 0.6);
+            border: 1px solid var(--border);
+            padding: 20px 40px;
+            border-radius: 20px;
+            backdrop-filter: blur(10px);
+            -webkit-backdrop-filter: blur(10px);
+            box-shadow: 0 0 40px rgba(0, 243, 255, 0.05);
+            animation: fUp 1s ease 1.8s both;
+        }
+
+        .stat-num {
+            font-size: 2.2rem;
+            font-weight: 900;
+            color: var(--cyan);
+            display: block;
+            line-height: 1;
+            text-shadow: 0 0 15px var(--cyan-glow);
+        }
+
+        .stat-lbl {
+            font-size: 0.65rem;
+            letter-spacing: 2px;
+            color: var(--muted);
+            text-transform: uppercase;
+            margin-top: 5px;
+            display: block;
+        }
+
+        @keyframes lRev {
+            0% { transform: translateY(110%); opacity: 0; }
+            100% { transform: translateY(0); opacity: 1; }
+        }
+
+        @keyframes fUp {
+            0% { opacity: 0; transform: translateY(20px); }
+            100% { opacity: 1; transform: translateY(0); }
+        }
+
+        /* ============================================================
+           SECTIONS & GLASS PANELS
+           ============================================================ */
+        .sec {
+            padding: 100px 5%;
+            max-width: 1300px;
+            margin: 0 auto;
+            position: relative;
+            z-index: 10;
+        }
+
+        .sec-hdr { margin-bottom: 50px; text-align: center; }
+
+        .sec-lbl {
+            font-size: 0.7rem;
+            letter-spacing: 4px;
+            color: var(--cyan);
+            text-transform: uppercase;
+            margin-bottom: 10px;
+            display: block;
+            opacity: 0;
+            transform: translateY(12px);
+            transition: opacity 0.7s ease, transform 0.7s ease;
+        }
+
+        .sec-ttl {
+            font-size: clamp(2rem, 4vw, 3rem);
+            font-weight: 800;
+            position: relative;
+            display: inline-block;
+            opacity: 0;
+            transform: translateY(25px);
+            transition: opacity 0.7s ease 0.1s, transform 0.7s ease 0.1s;
+        }
+
+        .sec-ttl::after {
+            content: '';
+            position: absolute;
+            left: 50%;
+            bottom: -10px;
+            transform: translateX(-50%);
+            width: 0;
+            height: 3px;
+            background: var(--gold);
+            box-shadow: 0 0 10px var(--glow);
+            transition: width 0.9s ease 0.4s;
+        }
+
+        .in-v .sec-lbl { opacity: 1; transform: translateY(0); }
+        .in-v .sec-ttl { opacity: 1; transform: translateY(0); }
+        .in-v .sec-ttl::after { width: 60px; }
+
+        .glass {
+            background: var(--glass);
+            backdrop-filter: blur(25px);
+            -webkit-backdrop-filter: blur(25px);
+            border: 1px solid var(--border);
+            border-radius: 16px;
+            padding: clamp(30px, 5vw, 50px);
+            box-shadow: 0 30px 60px rgba(0, 0, 0, 0.8), inset 0 0 20px rgba(0, 243, 255, 0.05);
+            opacity: 0;
+            transform: translateY(40px);
+            transition: opacity 0.8s var(--ease), transform 0.8s var(--ease);
+        }
+
+        .glass.in-v { opacity: 1; transform: translateY(0); }
+
+        .glass h3 { font-size: 1.4rem; color: #fff; margin: 30px 0 15px; }
+        .glass h3:first-child { margin-top: 0; }
+        .glass p { color: var(--muted); line-height: 1.8; margin-bottom: 15px; font-size: 1.05rem; }
+        .glass ul { list-style: none; margin-top: 15px; }
+        .glass ul li {
+            color: var(--muted); padding: 12px 0;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+            display: flex; gap: 15px; align-items: flex-start; font-size: 1.05rem;
+        }
+        .glass ul li::before { content: '▹'; color: var(--cyan); font-size: 1.2rem; }
+
+        /* ============================================================
+           CAMPUS CARDS (3D GAMING HOVER)
+           ============================================================ */
+        .campus-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+            gap: 30px;
+        }
+
+        .campus-card {
+            border-radius: 16px;
+            overflow: hidden;
+            height: 280px;
+            position: relative;
+            border: 1px solid rgba(0, 243, 255, 0.15);
+            opacity: 0;
+            transform: translateY(40px);
+            transition: all 0.7s var(--ease);
+            transform-style: preserve-3d;
+        }
+
+        .campus-card.in-v { opacity: 1; transform: translateY(0); }
+
+        .campus-card img {
+            width: 100%; height: 100%; object-fit: cover;
+            transition: transform 0.7s ease; filter: brightness(0.7);
+        }
+
+        .campus-card::before {
+            content: ''; position: absolute; inset: 0;
+            background: linear-gradient(to top, rgba(2, 5, 15, 0.95), transparent 70%); z-index: 1;
+        }
+
+        .card-inf {
+            position: absolute; bottom: 0; left: 0; width: 100%;
+            padding: 25px; z-index: 3;
+            transform: translateY(5px); transition: transform 0.4s;
+        }
+
+        .card-inf h4 { font-size: 1.3rem; color: #fff; margin-bottom: 5px; }
+        .card-inf p { font-size: 0.9rem; color: var(--cyan); margin: 0; text-shadow: 0 0 5px var(--cyan-glow); }
+
+        .campus-card:hover img { transform: scale(1.1); filter: brightness(0.9); }
+        .campus-card:hover { border-color: var(--cyan); box-shadow: 0 15px 40px rgba(0, 243, 255, 0.15); }
+        .campus-card:hover .card-inf { transform: translateY(0); }
+
+        /* ============================================================
+           GALLERY (Strictly 15 Provided Images)
+           ============================================================ */
+        .gal-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+            gap: 15px;
+        }
+
+        .gal-item {
+            border-radius: 10px; overflow: hidden; position: relative; aspect-ratio: 4/3;
+            border: 1px solid rgba(255, 215, 0, 0.1); opacity: 0; transform: scale(0.9);
+            transition: all 0.6s var(--ease);
+        }
+
+        .gal-item.in-v { opacity: 1; transform: scale(1); }
+
+        .gal-item img {
+            width: 100%; height: 100%; object-fit: cover;
+            transition: transform 0.5s ease; filter: brightness(0.8);
+        }
+
+        .gal-item:hover img { transform: scale(1.1); filter: brightness(1); }
+        .gal-item:hover { border-color: var(--gold); box-shadow: 0 5px 20px rgba(255, 215, 0, 0.2); z-index: 2; }
+
+        /* ============================================================
+           FORM & BUTTONS
+           ============================================================ */
+        .form-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; }
+        @media (max-width: 768px) { .form-grid { grid-template-columns: 1fr; } }
+        
+        .ig { display: flex; flex-direction: column; gap: 8px; }
+        .ig label { font-size: 0.75rem; color: var(--cyan); font-weight: 700; text-transform: uppercase; letter-spacing: 1px; }
+        
+        .ig input, .ig select {
+            width: 100%; padding: 15px; background: rgba(0, 0, 0, 0.4);
+            border: 1px solid rgba(255, 255, 255, 0.1); border-radius: 8px;
+            color: #fff; font-size: 1rem; outline: none; transition: all 0.3s; font-family: inherit;
+        }
+        
+        .ig input:focus, .ig select:focus {
+            border-color: var(--cyan); background: rgba(0, 0, 0, 0.6);
+            box-shadow: 0 0 15px rgba(0, 243, 255, 0.15);
+        }
+        
+        .ig select option { background: #02050f; color: #fff; }
+        .fs { grid-column: 1 / -1; }
+
+        .sub-btn {
+            width: 100%; padding: 18px; border: none; border-radius: 8px; margin-top: 20px;
+            background: linear-gradient(90deg, var(--gold-dark), var(--gold), var(--gold-dark));
+            background-size: 200% auto; color: #000; font-size: 1rem; font-weight: 900;
+            text-transform: uppercase; letter-spacing: 2px; transition: all 0.4s; cursor: pointer;
+        }
+        
+        .sub-btn:hover {
+            background-position: right center; box-shadow: 0 10px 30px rgba(255, 215, 0, 0.3); transform: translateY(-2px);
+        }
+
+        .wa-success {
+            display: none; margin-top: 20px; padding: 15px; background: rgba(37, 211, 102, 0.1);
+            border: 1px solid rgba(37, 211, 102, 0.3); border-radius: 8px; align-items: center; gap: 15px;
+        }
+        .wa-success.show { display: flex; }
+
+        /* ============================================================
+           FOOTER & FLOATING WA
+           ============================================================ */
+        footer { border-top: 1px solid var(--border); padding: 30px; text-align: center; color: var(--muted); font-size: 0.8rem; }
+        
+        .wa-float {
+            position: fixed; bottom: 30px; right: 30px; z-index: 5000; width: 60px; height: 60px; border-radius: 50%;
+            background: linear-gradient(135deg, #25D366, #128C7E); display: flex; align-items: center; justify-content: center;
+            font-size: 1.8rem; color: #fff; text-decoration: none; box-shadow: 0 5px 20px rgba(37, 211, 102, 0.5);
+            transition: all 0.3s; animation: waPulse 2s infinite;
+        }
+        .wa-float:hover { transform: scale(1.1); }
+        @keyframes waPulse { 0%, 100% { box-shadow: 0 5px 20px rgba(37, 211, 102, 0.5); } 50% { box-shadow: 0 5px 30px rgba(37, 211, 102, 0.8), 0 0 0 10px rgba(37, 211, 102, 0.1); } }
+
+        /* ============================================================
+           ADMIN MODAL & PRO DASHBOARD
+           ============================================================ */
+        .modal-overlay { position: fixed; inset: 0; z-index: 99000; background: rgba(0, 0, 0, 0.9); display: none; align-items: center; justify-content: center; }
+        .modal-overlay.open { display: flex; }
+        .modal-box { background: #02050f; border: 1px solid var(--gold); border-radius: 15px; padding: 40px; width: 400px; max-width: 90vw; position: relative; }
+        .modal-close { position: absolute; top: 15px; right: 20px; background: none; border: none; color: #fff; font-size: 1.5rem; cursor: pointer; }
+        
+        .modal-field { margin-bottom: 20px; }
+        .modal-field label { display: block; color: var(--gold); font-size: 0.8rem; margin-bottom: 8px; text-transform: uppercase; letter-spacing: 1px; }
+        .modal-field input { width: 100%; padding: 12px; background: rgba(255, 255, 255, 0.05); border: 1px solid var(--border); border-radius: 5px; color: #fff; outline: none; }
+        
+        .modal-err { color: #ff4444; font-size: 0.8rem; margin-bottom: 15px; display: none; }
+        .modal-err.show { display: block; }
+        .modal-btn { width: 100%; padding: 12px; background: var(--gold); border: none; border-radius: 5px; color: #000; font-weight: bold; text-transform: uppercase; cursor: pointer; }
+
+        #admin-panel { display: none; position: fixed; inset: 0; z-index: 98000; background: #02050f; overflow-y: auto; }
+        #admin-panel.open { display: block; }
+        
+        .adm-hdr { background: rgba(2, 5, 15, 0.95); padding: 15px 40px; display: flex; justify-content: space-between; align-items: center; border-bottom: 1px solid var(--border); position: sticky; top: 0; z-index: 100; }
+        .adm-hdr-logo { font-size: 1.1rem; font-weight: bold; color: var(--gold); }
+        .adm-logout { background: transparent; border: 1px solid var(--gold); color: var(--gold); padding: 6px 15px; border-radius: 4px; cursor: pointer; transition: 0.3s; }
+        .adm-logout:hover { background: var(--gold); color: #000; }
+        
+        .adm-body { padding: 40px; max-width: 1200px; margin: 0 auto; }
+        
+        .adm-stats-row { display: grid; grid-template-columns: repeat(auto-fill, minmax(200px, 1fr)); gap: 20px; margin-bottom: 40px; }
+        .adm-stat-card { background: rgba(255, 215, 0, 0.05); border: 1px solid var(--border); padding: 20px; border-radius: 10px; position: relative; }
+        .adm-stat-icon { font-size: 1.5rem; margin-bottom: 10px; display: block; }
+        .adm-stat-num { font-size: 2.5rem; font-weight: 900; color: var(--gold); display: block; line-height: 1; }
+        .adm-stat-lbl { font-size: 0.7rem; color: var(--muted); text-transform: uppercase; letter-spacing: 1px; margin-top: 5px; display: block; }
+
+        .adm-section-ttl { font-size: 1.2rem; color: var(--gold); border-bottom: 1px solid rgba(255,215,0,0.1); padding-bottom: 10px; margin-bottom: 20px; display: flex; justify-content: space-between; align-items: center; }
+        
+        .adm-table-wrap { overflow-x: auto; border: 1px solid rgba(255,215,0,0.1); border-radius: 8px; margin-bottom: 40px; }
+        .adm-table { width: 100%; border-collapse: collapse; min-width: 600px; }
+        .adm-table th { background: rgba(255, 215, 0, 0.08); color: var(--gold); padding: 12px 15px; text-align: left; font-size: 0.8rem; text-transform: uppercase; }
+        .adm-table td { padding: 12px 15px; border-bottom: 1px solid rgba(255, 255, 255, 0.05); color: #ccc; font-size: 0.9rem; }
+        .adm-table tr:hover td { background: rgba(255, 215, 0, 0.02); }
+        
+        .badge { padding: 4px 8px; border-radius: 4px; font-size: 0.7rem; font-weight: bold; }
+        .badge-green { background: rgba(37, 211, 102, 0.1); color: #25D366; border: 1px solid rgba(37, 211, 102, 0.3); }
+        .badge-blue { background: rgba(0, 212, 255, 0.1); color: var(--cyan); border: 1px solid rgba(0, 212, 255, 0.3); }
+    </style>
+</head>
+<body>
+
+    <div id="cur"></div>
+    <div id="cur-r"></div>
+
+    <div class="vfx-background">
+        <div class="blob blob-1"></div>
+        <div class="blob blob-2"></div>
+        
+        <canvas id="cvs"></canvas>
+
+        <svg class="svg-grid" viewBox="0 0 1440 900" preserveAspectRatio="xMidYMid slice" xmlns="http://www.w3.org/2000/svg">
+            <defs>
+                <linearGradient id="laserGold" x1="0%" y1="0%" x2="100%" y2="0%">
+                    <stop offset="0%" stop-color="transparent"/>
+                    <stop offset="50%" stop-color="#FFD700" stop-opacity="1"/>
+                    <stop offset="100%" stop-color="transparent"/>
+                </linearGradient>
+                <linearGradient id="laserCyan" x1="0%" y1="0%" x2="0%" y2="100%">
+                    <stop offset="0%" stop-color="transparent"/>
+                    <stop offset="50%" stop-color="#00f3ff" stop-opacity="1"/>
+                    <stop offset="100%" stop-color="transparent"/>
+                </linearGradient>
+                <pattern id="gaming-grid" width="80" height="80" patternUnits="userSpaceOnUse">
+                    <path d="M 80 0 L 0 0 0 80" fill="none" stroke="rgba(255, 255, 255, 0.02)" stroke-width="1"/>
+                </pattern>
+            </defs>
+            
+            <rect width="100%" height="100%" fill="url(#gaming-grid)" />
+
+            <line x1="-500" y1="240" x2="2000" y2="240" stroke="url(#laserGold)" stroke-width="2.5" fill="none" stroke-dasharray="300 2500" filter="drop-shadow(0 0 8px #FFD700)">
+                <animate attributeName="stroke-dashoffset" from="2800" to="-2800" dur="8s" repeatCount="indefinite"/>
+            </line>
+            <line x1="-500" y1="560" x2="2000" y2="560" stroke="url(#laserGold)" stroke-width="1.5" fill="none" stroke-dasharray="150 2000" filter="drop-shadow(0 0 5px #FFD700)">
+                <animate attributeName="stroke-dashoffset" from="2150" to="-2150" dur="12s" repeatCount="indefinite"/>
+            </line>
+            
+            <line x1="320" y1="-500" x2="320" y2="1500" stroke="url(#laserCyan)" stroke-width="2" fill="none" stroke-dasharray="250 1800" filter="drop-shadow(0 0 8px #00f3ff)">
+                <animate attributeName="stroke-dashoffset" from="-2050" to="2050" dur="6s" repeatCount="indefinite"/>
+            </line>
+            <line x1="1040" y1="-500" x2="1040" y2="1500" stroke="url(#laserCyan)" stroke-width="2.5" fill="none" stroke-dasharray="400 2200" filter="drop-shadow(0 0 10px #00f3ff)">
+                <animate attributeName="stroke-dashoffset" from="-2600" to="2600" dur="9s" repeatCount="indefinite"/>
+            </line>
+            
+            <path d="M 0 900 L 1440 0" stroke="rgba(0, 243, 255, 0.05)" stroke-width="1" fill="none" />
+            <path d="M 0 0 L 1440 900" stroke="rgba(255, 215, 0, 0.05)" stroke-width="1" fill="none" />
+        </svg>
+    </div>
+
+    <nav id="nav">
+        <div class="logo">
+            DIVYA JYOTI
+            <span class="logo-sub">Public School</span>
+        </div>
+        <div class="nav-links">
+            <a href="#about" class="nav-item hide-mob">Legacy</a>
+            <a href="#academics" class="nav-item hide-mob">Academics</a>
+            <a href="#gallery" class="nav-item hide-mob">Gallery</a>
+            <a href="#enquiry" class="nav-item hide-mob">Admissions</a>
+            <a href="#" class="admin-nav-btn" id="openAdminBtn"><i class="fas fa-shield-halved"></i> Admin</a>
+        </div>
+    </nav>
+
+    <div class="hero">
+        <div class="hero-eye">Est. 2010  ·  CBSE: 09600311802  ·  Chandauli, UP</div>
+        <h1>
+            <span class="line"><span>DIVYA JYOTI</span></span>
+            <span class="line"><span class="gold-text">PUBLIC SCHOOL</span></span>
+        </h1>
+        <p class="hero-p">Igniting Minds, Illuminating Futures.<br>Where knowledge meets character and excellence becomes a way of life.</p>
+        <div class="hero-stats">
+            <div class="stat"><span class="stat-num" data-target="15">0</span><span class="stat-lbl">Years Legacy</span></div>
+            <div class="stat"><span class="stat-num" data-target="1200">0</span><span class="stat-lbl">Students</span></div>
+            <div class="stat"><span class="stat-num" data-target="60">0</span><span class="stat-lbl">Expert Faculty</span></div>
+        </div>
+    </div>
+
+    <section class="sec" id="about">
+        <div class="sec-hdr">
+            <span class="sec-lbl">Our Story</span>
+            <h2 class="sec-ttl">Legacy & Vision</h2>
+        </div>
+        <div class="glass">
+            <h3>History & Establishment</h3>
+            <p>Founded in 2010, Divya Jyoti Public School was established with a powerful vision: to bring world-class, holistic education to the students of Chandauli. From our humble beginnings, we have evolved into a premier educational institution.</p>
+            <h3>Principal's Vision</h3>
+            <p style="color:var(--cyan);font-weight:600;margin-bottom:6px">Mr. SHASHWAT PANDEY — Principal</p>
+            <p>"Education is the most powerful weapon which you can use to change the world. At Divya Jyoti, we don't just teach the syllabus — we build character, instill core values, and prepare our students to be leaders of tomorrow."</p>
+        </div>
+    </section>
+
+    <section class="sec" id="academics">
+        <div class="sec-hdr">
+            <span class="sec-lbl">Curriculum</span>
+            <h2 class="sec-ttl">Academics</h2>
+        </div>
+        <div class="glass">
+            <p>Our curriculum is deeply rooted in CBSE guidelines, integrated with modern, tech-driven teaching methodologies.</p>
+            <ul>
+                <li><strong>Pre-Primary (Nursery–UKG):</strong> Play-way methodologies, basic cognitive skills.</li>
+                <li><strong>Primary & Middle (Class 1–8):</strong> NCERT focused core subjects and Computer Science.</li>
+                <li><strong>Secondary (Class 9 & 10):</strong> Specialized focus on core subjects with IT integration.</li>
+                <li><strong>Senior Secondary (Class 11 & 12):</strong> Science (PCM/PCB), Commerce, and Humanities streams.</li>
+            </ul>
+        </div>
+    </section>
+
+    <section class="sec" id="campus">
+        <div class="sec-hdr">
+            <span class="sec-lbl">Facilities</span>
+            <h2 class="sec-ttl">Campus Experience</h2>
+        </div>
+        <div class="campus-grid">
+            <div class="campus-card">
+                <img src="https://cache.careers360.mobi/media/schools/social-media/media-gallery/17662/2023/3/14/School%20building.jpg" alt="Building">
+                <div class="card-inf"><h4>Academic Block</h4><p>State-of-the-art infrastructure</p></div>
+            </div>
+            <div class="campus-card">
+                <img src="https://cache.careers360.mobi/media/schools/social-media/media-gallery/17662/2023/3/14/Library.jpg" alt="Library">
+                <div class="card-inf"><h4>Central Library</h4><p>Massive reference collections</p></div>
+            </div>
+            <div class="campus-card">
+                <img src="https://cache.careers360.mobi/media/schools/social-media/media-gallery/17662/2023/3/14/Games.jpg" alt="Sports">
+                <div class="card-inf"><h4>Sports Complex</h4><p>Fostering physical wellness</p></div>
+            </div>
+            <div class="campus-card">
+                <img src="https://cache.careers360.mobi/media/schools/social-media/media-gallery/17662/2023/3/14/Rangoli%20competition.jpg" alt="Culture">
+                <div class="card-inf"><h4>Cultural Heritage</h4><p>Celebrating student creativity</p></div>
+            </div>
+            <div class="campus-card">
+                <img src="https://cache.careers360.mobi/media/schools/social-media/media-gallery/17662/2023/3/14/Award.jpg" alt="Awards">
+                <div class="card-inf"><h4>Hall of Fame</h4><p>Recognizing achievements</p></div>
+            </div>
+            <div class="campus-card">
+                <img src="https://cache.careers360.mobi/media/schools/social-media/media-gallery/17662/2023/3/14/Event.jpg" alt="Events">
+                <div class="card-inf"><h4>Events & Seminars</h4><p>Shaping tomorrow's leaders</p></div>
+            </div>
+        </div>
+    </section>
+
+    <section class="sec" id="gallery">
+        <div class="sec-hdr">
+            <span class="sec-lbl">Visual Journey</span>
+            <h2 class="sec-ttl">Moments Gallery</h2>
+        </div>
+        <div class="gal-grid">
+            <div class="gal-item"><img src="https://cache.careers360.mobi/media/schools/social-media/media-gallery/17662/2023/3/14/Library.jpg" alt="Library"></div>
+            <div class="gal-item"><img src="https://cache.careers360.mobi/media/schools/social-media/media-gallery/17662/2023/3/14/Rangoli%20competition.jpg" alt="Rangoli"></div>
+            <div class="gal-item"><img src="https://cache.careers360.mobi/media/schools/social-media/media-gallery/17662/2023/3/14/School%20building.jpg" alt="Building"></div>
+            <div class="gal-item"><img src="https://cache.careers360.mobi/media/schools/social-media/media-gallery/17662/2023/3/14/Award.jpg" alt="Award"></div>
+            <div class="gal-item"><img src="https://cache.careers360.mobi/media/schools/social-media/media-gallery/17662/2023/3/14/Event.jpg" alt="Event"></div>
+            <div class="gal-item"><img src="https://cache.careers360.mobi/media/schools/social-media/media-gallery/17662/2023/3/14/Games.jpg" alt="Games"></div>
+            <div class="gal-item"><img src="https://cdn.postimage.me/2026/06/14/1000084909.jpg" alt="Gallery Image 1"></div>
+            <div class="gal-item"><img src="https://cdn.postimage.me/2026/06/14/1000084911.jpg" alt="Gallery Image 2"></div>
+            <div class="gal-item"><img src="https://cdn.postimage.me/2026/06/14/1000084910.jpg" alt="Gallery Image 3"></div>
+            <div class="gal-item"><img src="https://cdn.postimage.me/2026/06/14/1000084907.jpg" alt="Gallery Image 4"></div>
+            <div class="gal-item"><img src="https://cdn.postimage.me/2026/06/14/1000084908.jpg" alt="Gallery Image 5"></div>
+            <div class="gal-item"><img src="https://cdn.postimage.me/2026/06/14/1000084904.jpg" alt="Gallery Image 6"></div>
+            <div class="gal-item"><img src="https://cdn.postimage.me/2026/06/14/1000084905.jpg" alt="Gallery Image 7"></div>
+            <div class="gal-item"><img src="https://cdn.postimage.me/2026/06/14/1000084906.jpg" alt="Gallery Image 8"></div>
+            <div class="gal-item"><img src="https://cdn.postimage.me/2026/06/14/1000084903.jpg" alt="Gallery Image 9"></div>
+        </div>
+    </section>
+
+    <section class="sec" id="admissions-info">
+        <div class="sec-hdr">
+            <span class="sec-lbl">Join Us</span>
+            <h2 class="sec-ttl">Admissions</h2>
+        </div>
+        <div class="glass">
+            <h3>Enrollment Process</h3>
+            <p>Admissions for the upcoming academic session are strictly merit and availability based. Parents are encouraged to visit the school reception or submit an online query below.</p>
+            <h3>Mandatory Documents</h3>
+            <ul>
+                <li>Original Birth Certificate (for Pre-Primary)</li>
+                <li>Valid Transfer Certificate (TC) from previous institution</li>
+                <li>Aadhaar Card copies of student and parents</li>
+                <li>Recent passport-sized photographs</li>
+            </ul>
+        </div>
+    </section>
+
+    <section class="sec" id="enquiry">
+        <div class="sec-hdr">
+            <span class="sec-lbl">Connect</span>
+            <h2 class="sec-ttl">Admission Query</h2>
+        </div>
+        <div class="glass">
+            <p style="margin-bottom:28px">Fill out the form below and click Submit. Your query will be sent directly to school's WhatsApp.</p>
+            <form id="aForm">
+                <div class="form-grid">
+                    <div class="ig fs">
+                        <label>Student Full Name</label>
+                        <input type="text" id="fName" required>
+                    </div>
+                    <div class="ig">
+                        <label>Previous Class</label>
+                        <select id="fPrevClass" required>
+                            <option value="" disabled selected>Select</option>
+                            <option>Fresher</option>
+                            <option>Nursery/UKG</option>
+                            <option>Class 1</option>
+                            <option>Class 5</option>
+                            <option>Class 10</option>
+                        </select>
+                    </div>
+                    <div class="ig">
+                        <label>Admission Required For</label>
+                        <select id="fNextClass" required>
+                            <option value="" disabled selected>Select</option>
+                            <option>Class 1</option>
+                            <option>Class 5</option>
+                            <option>Class 6</option>
+                            <option>Class 11</option>
+                        </select>
+                    </div>
+                    <div class="ig">
+                        <label>Year of Passing</label>
+                        <input type="number" id="fYear" required>
+                    </div>
+                    <div class="ig fs">
+                        <label>Parent Contact</label>
+                        <input type="text" id="fContact" required>
+                    </div>
+                </div>
+                <button type="submit" class="sub-btn" id="sb">Submit Query via WhatsApp  <i class="fab fa-whatsapp"></i></button>
+            </form>
+            <div class="wa-success" id="waSuccess">
+                <i class="fab fa-whatsapp" style="font-size:1.4rem"></i>
+                <div>
+                    <strong style="color:#fff;display:block">Query Sent to WhatsApp!</strong>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="sec" id="contact">
+        <div class="sec-hdr">
+            <span class="sec-lbl">Reach Us</span>
+            <h2 class="sec-ttl">Contact Info</h2>
+        </div>
+        <div class="glass" style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:20px;">
+            <div>
+                <p style="margin-bottom:14px"><strong>📍 Address:</strong> FQ57+CGG, Chandauli, Kolhuwa, Beldand Road, UP 274001</p>
+                <p style="margin-bottom:14px"><strong>📞 Phone:</strong> +91 99354 56145</p>
+                <p><strong>✉️ Email:</strong> shashwat82@gmail.com</p>
+            </div>
+            <a href="https://maps.app.goo.gl/dQK4dZZAAPdNv1V47" target="_blank" style="padding:15px 30px; border:1px solid var(--cyan); color:var(--cyan); text-decoration:none; border-radius:5px; font-weight:bold;">
+                Open Google Maps
+            </a>
+        </div>
+    </section>
+
+    <footer>
+        © 2026 Divya Jyoti Public School  ·  CBSE Affiliation: 09600311802  ·  Chandauli, UP
+    </footer>
+
+    <a href="https://wa.me/919935456145" target="_blank" class="wa-float">
+        <i class="fab fa-whatsapp"></i>
+    </a>
+
+    <div class="modal-overlay" id="adminModal">
+        <div class="modal-box">
+            <button class="modal-close" id="closeModal"><i class="fas fa-times"></i></button>
+            <h3 style="color:var(--cyan); text-align:center; margin-bottom:20px;">ADMIN ACCESS</h3>
+            <div class="modal-field">
+                <label>Phone Number</label>
+                <input type="tel" id="adminUser">
+            </div>
+            <div class="modal-field">
+                <label>Password</label>
+                <input type="password" id="adminPass">
+            </div>
+            <div class="modal-err" id="loginErr">Incorrect credentials.</div>
+            <button class="modal-btn" id="loginBtn">LOGIN</button>
+        </div>
+    </div>
+
+    <div id="admin-panel">
+        <div class="adm-hdr">
+            <span class="adm-hdr-logo">DJPS Admin Dashboard</span>
+            <button class="adm-logout" id="admLogout">Logout</button>
+        </div>
+        <div class="adm-body">
+            
+            <div class="adm-stats-row">
+                <div class="adm-stat-card">
+                    <span class="adm-stat-icon">📋</span>
+                    <span class="adm-stat-num" id="statQueries">0</span>
+                    <span class="adm-stat-lbl">Total Queries</span>
+                </div>
+                <div class="adm-stat-card">
+                    <span class="adm-stat-icon">👁️</span>
+                    <span class="adm-stat-num" id="statVisitors">0</span>
+                    <span class="adm-stat-lbl">Total Visitors</span>
+                </div>
+                <div class="adm-stat-card">
+                    <span class="adm-stat-icon">📅</span>
+                    <span class="adm-stat-num" id="statToday">0</span>
+                    <span class="adm-stat-lbl">Visits Today</span>
+                </div>
+            </div>
+
+            <div class="adm-section-ttl">
+                <span><i class="fas fa-inbox"></i> Admission Queries</span>
+            </div>
+            <div class="adm-table-wrap">
+                <table class="adm-table">
+                    <thead>
+                        <tr>
+                            <th>Student Name</th>
+                            <th>Prev Class</th>
+                            <th>Target Class</th>
+                            <th>Contact</th>
+                            <th>Date</th>
+                            <th>Action</th>
+                        </tr>
+                    </thead>
+                    <tbody id="queriesBody">
+                        <tr><td colspan="6" style="text-align:center;">No queries received yet.</td></tr>
+                    </tbody>
+                </table>
+            </div>
+
+            <div class="adm-section-ttl" style="margin-top: 50px;">
+                <span><i class="fas fa-users"></i> Visitor Log</span>
+                <button onclick="clearVisitorLog()" style="background:transparent; border:1px solid #ff4444; color:#ff4444; padding:5px 10px; border-radius:4px; font-size:0.8rem; cursor:pointer;">Clear Log</button>
+            </div>
+            <div class="adm-table-wrap">
+                <table class="adm-table">
+                    <thead>
+                        <tr>
+                            <th>Time</th>
+                            <th>Date</th>
+                            <th>Browser</th>
+                            <th>Device</th>
+                            <th>Status</th>
+                        </tr>
+                    </thead>
+                    <tbody id="visitorsBody">
+                        <tr><td colspan="5" style="text-align:center;">No visitor data yet.</td></tr>
+                    </tbody>
+                </table>
+            </div>
+
+        </div>
+    </div>
+
+    <script>
+        // LocalStorage Keys
+        const QUERIES_KEY = 'djps_queries';
+        const VISITORS_KEY = 'djps_visitors';
+        const SESSION_KEY = 'djps_session';
+
+        /* 1. Custom Cursor */
+        const cur = document.getElementById('cur'); 
+        const curR = document.getElementById('cur-r');
+        let mx = 0, my = 0, rx = 0, ry = 0;
+        
+        document.addEventListener('mousemove', e => { 
+            mx = e.clientX; my = e.clientY; 
+            if(cur) { cur.style.left = mx + 'px'; cur.style.top = my + 'px'; }
+        });
+        
+        function lerp(a, b, t) { return a + (b - a) * t; }
+        function animR() { 
+            rx = lerp(rx, mx, 0.1); ry = lerp(ry, my, 0.1); 
+            if(curR) { curR.style.left = rx + 'px'; curR.style.top = ry + 'px'; }
+            requestAnimationFrame(animR); 
+        }
+        animR();
+        
+        document.querySelectorAll('a, button, input, select, .campus-card, .gal-item').forEach(el => { 
+            el.addEventListener('mouseenter', () => { if(cur) cur.classList.add('big'); }); 
+            el.addEventListener('mouseleave', () => { if(cur) cur.classList.remove('big'); }); 
+        });
+
+        /* 2. Canvas Particles (Safe for Mobile) */
+        const cvs = document.getElementById('cvs'); 
+        const ctx = cvs.getContext('2d');
+        function initCanvas() { cvs.width = window.innerWidth; cvs.height = window.innerHeight; }
+        window.addEventListener('resize', initCanvas);
+        initCanvas();
+
+        const particleCount = window.innerWidth <= 768 ? 30 : 60;
+        const pts = Array.from({length: particleCount}, () => ({ 
+            x: Math.random() * window.innerWidth, y: Math.random() * window.innerHeight, 
+            vx: (Math.random() - 0.5) * 0.4, vy: (Math.random() - 0.5) * 0.4, 
+            r: Math.random() * 1.5 + 0.5, a: Math.random() * 0.6 + 0.2,
+            isCyan: Math.random() > 0.5 // Randomly choose between Gold and Cyan
+        }));
+
+        function drawParticles() {
+            ctx.clearRect(0, 0, cvs.width, cvs.height);
+            pts.forEach(p => {
+                p.x += p.vx; p.y += p.vy;
+                if(p.x < 0 || p.x > cvs.width) p.vx *= -1; 
+                if(p.y < 0 || p.y > cvs.height) p.vy *= -1;
+                ctx.beginPath(); ctx.arc(p.x, p.y, p.r, 0, Math.PI * 2); 
+                ctx.fillStyle = p.isCyan ? `rgba(0, 243, 255, ${p.a})` : `rgba(255, 215, 0, ${p.a})`; 
+                ctx.fill();
+            });
+            requestAnimationFrame(drawParticles);
+        }
+        drawParticles();
+
+        /* 3. Scroll Reveal & Navbar Logic */
+        window.addEventListener('scroll', () => { 
+            document.getElementById('nav').classList.toggle('sc', window.scrollY > 50); 
+        });
+
+        const ioOptions = { threshold: 0.1, rootMargin: "0px 0px -50px 0px" };
+        const scrollObserver = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if(entry.isIntersecting) { entry.target.classList.add('in-v'); scrollObserver.unobserve(entry.target); }
+            });
+        }, ioOptions);
+
+        document.querySelectorAll('.sec-hdr, .glass, .campus-card').forEach(el => scrollObserver.observe(el));
+
+        document.querySelectorAll('.gal-item').forEach((el, i) => { 
+            const galObserver = new IntersectionObserver(entries => {
+                entries.forEach(entry => {
+                    if(entry.isIntersecting) {
+                        entry.target.style.transitionDelay = (i % 4 * 0.1) + 's'; 
+                        entry.target.classList.add('in-v'); 
+                        galObserver.unobserve(entry.target);
+                    }
+                });
+            }, { threshold: 0.05 });
+            galObserver.observe(el);
+        });
+
+        /* 4. Number Counters Setup */
+        function runCounter(el) {
+            let target = parseInt(el.dataset.target), c = 0, step = target / 100;
+            let t = setInterval(() => { 
+                c += step; 
+                if(c >= target) { c = target; clearInterval(t); } 
+                el.textContent = Math.floor(c) + '+'; 
+            }, 16);
+        }
+
+        const statsObserver = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if(entry.isIntersecting) {
+                    entry.target.querySelectorAll('[data-target]').forEach(runCounter);
+                    statsObserver.unobserve(entry.target);
+                }
+            });
+        }, { threshold: 0.2 });
+        const heroStatsEl = document.querySelector('.hero-stats');
+        if(heroStatsEl) statsObserver.observe(heroStatsEl);
+
+        /* 5. VISITOR TRACKING LOGIC */
+        function getBrowser() {
+            const ua = navigator.userAgent;
+            if(ua.includes('Chrome')) return 'Chrome';
+            if(ua.includes('Safari')) return 'Safari';
+            return 'Other';
+        }
+        function getDevice() { return window.innerWidth <= 768 ? 'Mobile' : 'Desktop'; }
+        
+        function trackVisitor() {
+            if(sessionStorage.getItem(SESSION_KEY)) return;
+            sessionStorage.setItem(SESSION_KEY, '1');
+            const visitors = JSON.parse(localStorage.getItem(VISITORS_KEY) || '[]');
+            const visit = {
+                time: new Date().toLocaleTimeString('en-IN', {hour:'2-digit', minute:'2-digit'}),
+                dateRaw: new Date().toDateString(),
+                browser: getBrowser(),
+                device: getDevice()
+            };
+            visitors.unshift(visit);
+            if (visitors.length > 100) visitors.pop();
+            localStorage.setItem(VISITORS_KEY, JSON.stringify(visitors));
+        }
+        trackVisitor();
+
+        /* 6. Form Submit (WhatsApp + Save Query) */
+        document.getElementById('aForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+            const n = document.getElementById('fName').value;
+            const p = document.getElementById('fPrevClass').value;
+            const next = document.getElementById('fNextClass').value;
+            const c = document.getElementById('fContact').value;
+            
+            // Save Query
+            const queries = JSON.parse(localStorage.getItem(QUERIES_KEY) || '[]');
+            queries.unshift({ name: n, prev: p, next: next, contact: c, date: new Date().toLocaleDateString('en-IN') });
+            localStorage.setItem(QUERIES_KEY, JSON.stringify(queries));
+
+            const msg = `🏫 *DJPS Admission Query*%0A👤 Name: ${n}%0A📚 Prev Class: ${p}%0A🎯 Admission For: ${next}%0A📞 Contact: ${c}`;
+            const btn = document.getElementById('sb'); btn.innerHTML = 'Sending...';
+            
+            setTimeout(() => { 
+                window.open(`https://wa.me/919935456145?text=${msg}`); 
+                btn.innerHTML = 'Sent!'; 
+                document.getElementById('waSuccess').classList.add('show'); 
+                document.getElementById('aForm').reset();
+                setTimeout(() => { 
+                    btn.innerHTML = 'Submit Query via WhatsApp  <i class="fab fa-whatsapp"></i>';
+                    document.getElementById('waSuccess').classList.remove('show'); 
+                }, 5000);
+            }, 1000);
+        });
+
+        /* 7. ADMIN DASHBOARD LOGIC */
+        document.getElementById('openAdminBtn').addEventListener('click', (e) => {
+            e.preventDefault(); document.getElementById('adminModal').classList.add('open');
+        });
+        document.getElementById('closeModal').addEventListener('click', () => document.getElementById('adminModal').classList.remove('open'));
+        
+        document.getElementById('loginBtn').addEventListener('click', () => {
+            if(document.getElementById('adminUser').value === '9935456145' && document.getElementById('adminPass').value === 'Divya_Jyoti_Public_School') {
+                document.getElementById('adminModal').classList.remove('open'); 
+                document.getElementById('admin-panel').style.display = 'block';
+                document.body.style.overflow = 'hidden';
+                renderDashboard();
+            } else { document.getElementById('loginErr').style.display = 'block'; }
+        });
+        document.getElementById('admLogout').addEventListener('click', () => {
+            document.getElementById('admin-panel').style.display = 'none';
+            document.body.style.overflow = 'auto';
+        });
+
+        function renderDashboard() {
+            const queries = JSON.parse(localStorage.getItem(QUERIES_KEY) || '[]');
+            const visitors = JSON.parse(localStorage.getItem(VISITORS_KEY) || '[]');
+            const todayCount = visitors.filter(v => v.dateRaw === new Date().toDateString()).length;
+
+            document.getElementById('statQueries').innerText = queries.length;
+            document.getElementById('statVisitors').innerText = visitors.length;
+            document.getElementById('statToday').innerText = todayCount;
+
+            const qBody = document.getElementById('queriesBody');
+            if(queries.length > 0) {
+                qBody.innerHTML = queries.map(q => `<tr><td><strong style="color:#fff;">${q.name}</strong></td><td>${q.prev}</td><td><span style="color:var(--cyan);">${q.next}</span></td><td>${q.contact}</td><td>${q.date}</td><td><a href="https://wa.me/91${q.contact}" target="_blank" style="background: rgba(37,211,102,0.1); color:#25D366; padding: 6px 12px; border-radius: 4px; text-decoration:none; border:1px solid rgba(37,211,102,0.3);"><i class="fab fa-whatsapp"></i> Reply</a></td></tr>`).join('');
+            } else {
+                qBody.innerHTML = `<tr><td colspan="6" style="text-align:center;">No queries received yet.</td></tr>`;
+            }
+
+            const vBody = document.getElementById('visitorsBody');
+            if(visitors.length > 0) {
+                vBody.innerHTML = visitors.map(v => `<tr><td style="color:#fff;">${v.time}</td><td>${v.dateRaw}</td><td><span class="badge badge-blue">${v.browser}</span></td><td><span class="badge badge-green">${v.device}</span></td><td><span class="badge ${v.dateRaw === new Date().toDateString() ? 'badge-green' : 'badge-blue'}">${v.dateRaw === new Date().toDateString() ? 'Today' : 'Past'}</span></td></tr>`).join('');
+            } else {
+                vBody.innerHTML = `<tr><td colspan="5" style="text-align:center;">No visitor data yet.</td></tr>`;
+            }
+        }
+
+        function clearVisitorLog() {
+            if(confirm("Clear all visitor data?")) {
+                localStorage.removeItem(VISITORS_KEY);
+                renderDashboard();
+            }
+        }
+    </script>
+</body>
+</html>
